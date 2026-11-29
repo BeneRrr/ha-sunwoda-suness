@@ -1,0 +1,259 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect SunESS Power",
+        "description": "The inverter speaks Modbus RTU over TCP on port 9371. Its network adapter accepts only one connection at a time, so remove other Modbus connections to it first (for example a YAML package).",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "slave": "Modbus address"
+        },
+        "data_description": {
+          "host": "IP address of the inverter. Give it a fixed address in your router.",
+          "port": "Usually 9371.",
+          "slave": "Usually 1. In a parallel system the master is 1, the others 2, 3, …"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "description": "The inverter speaks Modbus RTU over TCP on port 9371. Its network adapter accepts only one connection at a time, so remove other Modbus connections to it first (for example a YAML package).",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "slave": "Modbus address"
+        },
+        "data_description": {
+          "host": "IP address of the inverter. Give it a fixed address in your router.",
+          "port": "Usually 9371.",
+          "slave": "Usually 1. In a parallel system the master is 1, the others 2, 3, …"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No answer from the inverter. Check the IP address and port. The adapter accepts only one connection: is another one still open (YAML package, test script, vendor tool)?",
+      "yaml_active": "Sensors of the SunESS YAML package are still active. Remove the package (modbus and template part), restart Home Assistant and try again. The integration then takes over the entity IDs and their history.",
+      "wrong_device": "This address answers with a different serial number than the inverter set up here.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This inverter is already set up.",
+      "reconfigure_successful": "The connection was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Update interval for power values (seconds)",
+          "ems_control": "Battery control (EMS)"
+        },
+        "data_description": {
+          "scan_interval": "Battery, status and energy counters are read every 30 to 60 seconds regardless.",
+          "ems_control": "Adds a switch and a setpoint to charge or discharge the battery with a given power. Any access to the EMS registers makes the inverter treat Home Assistant as its energy manager. Leave it off unless you need it."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pv1_power": {
+        "name": "PV1 power"
+      },
+      "pv2_power": {
+        "name": "PV2 power"
+      },
+      "pv_power": {
+        "name": "PV power total"
+      },
+      "grid_power": {
+        "name": "Grid power"
+      },
+      "grid_import_power": {
+        "name": "Grid import power"
+      },
+      "grid_export_power": {
+        "name": "Grid export power"
+      },
+      "grid_power_l1": {
+        "name": "Grid power L1"
+      },
+      "grid_power_l2": {
+        "name": "Grid power L2"
+      },
+      "grid_power_l3": {
+        "name": "Grid power L3"
+      },
+      "battery_power": {
+        "name": "Battery power"
+      },
+      "battery_charge_power": {
+        "name": "Battery charge power"
+      },
+      "battery_discharge_power": {
+        "name": "Battery discharge power"
+      },
+      "home_load_power": {
+        "name": "Home load power"
+      },
+      "backup_load_power": {
+        "name": "Backup load power"
+      },
+      "inverter_power": {
+        "name": "Inverter power"
+      },
+      "battery_soc": {
+        "name": "Battery state of charge"
+      },
+      "battery_soh": {
+        "name": "Battery state of health"
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "battery_current": {
+        "name": "Battery current"
+      },
+      "cell_temperature": {
+        "name": "Cell temperature"
+      },
+      "inverter_temperature": {
+        "name": "Inverter temperature"
+      },
+      "grid_frequency": {
+        "name": "Grid frequency"
+      },
+      "grid_voltage_l1": {
+        "name": "Grid voltage L1"
+      },
+      "grid_voltage_l2": {
+        "name": "Grid voltage L2"
+      },
+      "grid_voltage_l3": {
+        "name": "Grid voltage L3"
+      },
+      "pv_energy_today": {
+        "name": "PV energy today"
+      },
+      "pv_energy_total": {
+        "name": "PV energy total"
+      },
+      "pv1_energy_today": {
+        "name": "PV1 energy today"
+      },
+      "pv1_energy_total": {
+        "name": "PV1 energy total"
+      },
+      "pv2_energy_today": {
+        "name": "PV2 energy today"
+      },
+      "pv2_energy_total": {
+        "name": "PV2 energy total"
+      },
+      "import_energy_today": {
+        "name": "Grid import today"
+      },
+      "import_energy_total": {
+        "name": "Grid import total"
+      },
+      "export_energy_today": {
+        "name": "Grid export today"
+      },
+      "export_energy_total": {
+        "name": "Grid export total"
+      },
+      "home_energy_today": {
+        "name": "Home consumption today"
+      },
+      "home_energy_total": {
+        "name": "Home consumption total"
+      },
+      "backup_energy_today": {
+        "name": "Backup consumption today"
+      },
+      "backup_energy_total": {
+        "name": "Backup consumption total"
+      },
+      "battery_charge_today": {
+        "name": "Battery charged today"
+      },
+      "battery_charge_total": {
+        "name": "Battery charged total"
+      },
+      "battery_discharge_today": {
+        "name": "Battery discharged today"
+      },
+      "battery_discharge_total": {
+        "name": "Battery discharged total"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "initializing": "Initializing",
+          "standby": "Standby",
+          "on_grid": "On grid",
+          "off_grid": "Off grid",
+          "fault": "Fault"
+        }
+      },
+      "operating_mode": {
+        "name": "Operating mode",
+        "state": {
+          "stop": "Stop",
+          "storage": "Energy storage",
+          "backup": "Backup",
+          "peak_shaving": "Peak shaving",
+          "self_consumption": "Self-consumption"
+        }
+      },
+      "priority": {
+        "name": "Priority",
+        "state": {
+          "grid": "Grid priority",
+          "battery": "Battery priority",
+          "load": "Load priority"
+        }
+      },
+      "ems_alarm": {
+        "name": "EMS alarm"
+      },
+      "ems_fault": {
+        "name": "EMS fault"
+      },
+      "serial_number": {
+        "name": "Serial number"
+      },
+      "model": {
+        "name": "Model"
+      },
+      "rated_power": {
+        "name": "Rated power"
+      },
+      "ems_max_charge_power": {
+        "name": "EMS max charge power"
+      },
+      "ems_max_discharge_power": {
+        "name": "EMS max discharge power"
+      },
+      "ems_battery_power": {
+        "name": "EMS battery power"
+      }
+    },
+    "switch": {
+      "ems_control": {
+        "name": "Battery control"
+      }
+    },
+    "number": {
+      "battery_setpoint": {
+        "name": "Battery setpoint"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Writing to the inverter failed: {error}"
+    }
+  }
+}

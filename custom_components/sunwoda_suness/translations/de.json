@@ -1,0 +1,259 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SunESS Power verbinden",
+        "description": "Der Wechselrichter spricht Modbus RTU over TCP auf Port 9371. Sein Netzwerkadapter nimmt nur eine Verbindung gleichzeitig an. Entferne deshalb zuerst andere Modbus-Verbindungen zu ihm (zum Beispiel ein YAML-Paket).",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "slave": "Modbus-Adresse"
+        },
+        "data_description": {
+          "host": "IP-Adresse des Wechselrichters. Vergib im Router eine feste Adresse.",
+          "port": "In der Regel 9371.",
+          "slave": "In der Regel 1. Bei mehreren parallel geschalteten Geräten hat der Master die 1, die anderen 2, 3, …"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "description": "Der Wechselrichter spricht Modbus RTU over TCP auf Port 9371. Sein Netzwerkadapter nimmt nur eine Verbindung gleichzeitig an. Entferne deshalb zuerst andere Modbus-Verbindungen zu ihm (zum Beispiel ein YAML-Paket).",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "slave": "Modbus-Adresse"
+        },
+        "data_description": {
+          "host": "IP-Adresse des Wechselrichters. Vergib im Router eine feste Adresse.",
+          "port": "In der Regel 9371.",
+          "slave": "In der Regel 1. Bei mehreren parallel geschalteten Geräten hat der Master die 1, die anderen 2, 3, …"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Antwort vom Wechselrichter. Prüfe IP-Adresse und Port. Der Adapter nimmt nur eine Verbindung an: Ist noch eine andere offen (YAML-Paket, Testskript, Hersteller-Tool)?",
+      "yaml_active": "Sensoren des SunESS-YAML-Pakets sind noch aktiv. Entferne das Paket (Modbus- und Template-Teil), starte Home Assistant neu und versuche es erneut. Die Integration übernimmt danach die Entitäts-IDs samt Verlauf.",
+      "wrong_device": "Unter dieser Adresse antwortet ein Gerät mit einer anderen Seriennummer als der hier eingerichtete Wechselrichter.",
+      "unknown": "Unerwarteter Fehler, siehe Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieser Wechselrichter ist bereits eingerichtet.",
+      "reconfigure_successful": "Die Verbindung wurde geändert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "scan_interval": "Abfrageintervall für Leistungswerte (Sekunden)",
+          "ems_control": "Batteriesteuerung (EMS)"
+        },
+        "data_description": {
+          "scan_interval": "Batterie, Status und Energiezähler werden unabhängig davon alle 30 bis 60 Sekunden gelesen.",
+          "ems_control": "Fügt einen Schalter und einen Sollwert hinzu, um die Batterie mit einer festen Leistung zu laden oder zu entladen. Jeder Zugriff auf die EMS-Register lässt den Wechselrichter Home Assistant als Energiemanager ansehen. Nur einschalten, wenn du es brauchst."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pv1_power": {
+        "name": "PV1 Leistung"
+      },
+      "pv2_power": {
+        "name": "PV2 Leistung"
+      },
+      "pv_power": {
+        "name": "PV Leistung gesamt"
+      },
+      "grid_power": {
+        "name": "Netz Leistung"
+      },
+      "grid_import_power": {
+        "name": "Netzbezug Leistung"
+      },
+      "grid_export_power": {
+        "name": "Einspeisung Leistung"
+      },
+      "grid_power_l1": {
+        "name": "Netz Leistung L1"
+      },
+      "grid_power_l2": {
+        "name": "Netz Leistung L2"
+      },
+      "grid_power_l3": {
+        "name": "Netz Leistung L3"
+      },
+      "battery_power": {
+        "name": "Batterie Leistung"
+      },
+      "battery_charge_power": {
+        "name": "Batterie Ladeleistung"
+      },
+      "battery_discharge_power": {
+        "name": "Batterie Entladeleistung"
+      },
+      "home_load_power": {
+        "name": "Hauslast Leistung"
+      },
+      "backup_load_power": {
+        "name": "Backup-Last Leistung"
+      },
+      "inverter_power": {
+        "name": "Wechselrichter Leistung"
+      },
+      "battery_soc": {
+        "name": "Batterie SOC"
+      },
+      "battery_soh": {
+        "name": "Batterie SOH"
+      },
+      "battery_voltage": {
+        "name": "Batterie Spannung"
+      },
+      "battery_current": {
+        "name": "Batterie Strom"
+      },
+      "cell_temperature": {
+        "name": "Zelltemperatur"
+      },
+      "inverter_temperature": {
+        "name": "Wechselrichter Temperatur"
+      },
+      "grid_frequency": {
+        "name": "Netzfrequenz"
+      },
+      "grid_voltage_l1": {
+        "name": "Netzspannung L1"
+      },
+      "grid_voltage_l2": {
+        "name": "Netzspannung L2"
+      },
+      "grid_voltage_l3": {
+        "name": "Netzspannung L3"
+      },
+      "pv_energy_today": {
+        "name": "PV Energie heute"
+      },
+      "pv_energy_total": {
+        "name": "PV Energie gesamt"
+      },
+      "pv1_energy_today": {
+        "name": "PV1 Energie heute"
+      },
+      "pv1_energy_total": {
+        "name": "PV1 Energie gesamt"
+      },
+      "pv2_energy_today": {
+        "name": "PV2 Energie heute"
+      },
+      "pv2_energy_total": {
+        "name": "PV2 Energie gesamt"
+      },
+      "import_energy_today": {
+        "name": "Netzbezug heute"
+      },
+      "import_energy_total": {
+        "name": "Netzbezug gesamt"
+      },
+      "export_energy_today": {
+        "name": "Einspeisung heute"
+      },
+      "export_energy_total": {
+        "name": "Einspeisung gesamt"
+      },
+      "home_energy_today": {
+        "name": "Hausverbrauch heute"
+      },
+      "home_energy_total": {
+        "name": "Hausverbrauch gesamt"
+      },
+      "backup_energy_today": {
+        "name": "Backup Verbrauch heute"
+      },
+      "backup_energy_total": {
+        "name": "Backup Verbrauch gesamt"
+      },
+      "battery_charge_today": {
+        "name": "Batterie geladen heute"
+      },
+      "battery_charge_total": {
+        "name": "Batterie geladen gesamt"
+      },
+      "battery_discharge_today": {
+        "name": "Batterie entladen heute"
+      },
+      "battery_discharge_total": {
+        "name": "Batterie entladen gesamt"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "initializing": "Initialisierung",
+          "standby": "Standby",
+          "on_grid": "Netzparallel",
+          "off_grid": "Inselbetrieb",
+          "fault": "Fehler"
+        }
+      },
+      "operating_mode": {
+        "name": "Betriebsmodus",
+        "state": {
+          "stop": "Stopp",
+          "storage": "Speichermodus",
+          "backup": "Notstrom",
+          "peak_shaving": "Peak Shaving",
+          "self_consumption": "Eigenverbrauch"
+        }
+      },
+      "priority": {
+        "name": "Priorität",
+        "state": {
+          "grid": "Netz-Vorrang",
+          "battery": "Batterie-Vorrang",
+          "load": "Last-Vorrang"
+        }
+      },
+      "ems_alarm": {
+        "name": "EMS Alarm"
+      },
+      "ems_fault": {
+        "name": "EMS Fehler"
+      },
+      "serial_number": {
+        "name": "Seriennummer"
+      },
+      "model": {
+        "name": "Modell"
+      },
+      "rated_power": {
+        "name": "Nennleistung"
+      },
+      "ems_max_charge_power": {
+        "name": "EMS Max Ladeleistung"
+      },
+      "ems_max_discharge_power": {
+        "name": "EMS Max Entladeleistung"
+      },
+      "ems_battery_power": {
+        "name": "EMS Batterie Istleistung"
+      }
+    },
+    "switch": {
+      "ems_control": {
+        "name": "Batteriesteuerung"
+      }
+    },
+    "number": {
+      "battery_setpoint": {
+        "name": "Batterie Sollwert"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Schreiben zum Wechselrichter fehlgeschlagen: {error}"
+    }
+  }
+}
